@@ -1,0 +1,202 @@
+{
+  "agora": "2025-01-15T15:00:00-03:00",
+  "eventos": [
+    {
+      "timestamp": "2025-01-15T14:58:00-03:00",
+      "agent": {
+        "name": "lab-01"
+      },
+      "rule": {
+        "level": 15,
+        "description": "Acesso administrativo incomum",
+        "id": "100011",
+        "groups": [
+          "google_workspace"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-01-15T14:44:00-03:00",
+      "agent": {
+        "name": "lab-02"
+      },
+      "rule": {
+        "level": 12,
+        "description": "Alteração de grupo",
+        "id": "100012",
+        "groups": [
+          "windows_security"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-01-15T13:35:00-03:00",
+      "agent": {
+        "name": "lab-02"
+      },
+      "rule": {
+        "level": 7,
+        "description": "Falha de autenticação",
+        "id": "100013",
+        "groups": [
+          "google_workspace"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-01-15T11:01:00-03:00",
+      "agent": {
+        "name": "lab-01"
+      },
+      "rule": {
+        "level": 12,
+        "description": "Alteração de grupo",
+        "id": "100012",
+        "groups": [
+          "windows_security"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-01-15T00:00:00-03:00",
+      "agent": {
+        "name": "lab-01"
+      },
+      "rule": {
+        "level": 15,
+        "description": "Acesso administrativo incomum",
+        "id": "100011",
+        "groups": [
+          "google_workspace"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-01-14T23:59:00-03:00",
+      "agent": {
+        "name": "lab-02"
+      },
+      "rule": {
+        "level": 15,
+        "description": "Acesso administrativo incomum",
+        "id": "100011",
+        "groups": [
+          "google_workspace"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-01-14T16:52:00-03:00",
+      "agent": {
+        "name": "lab-01"
+      },
+      "rule": {
+        "level": 7,
+        "description": "Falha de autenticação",
+        "id": "100013",
+        "groups": [
+          "google_workspace"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-01-14T15:00:00-03:00",
+      "agent": {
+        "name": "lab-01"
+      },
+      "rule": {
+        "level": 7,
+        "description": "Falha de autenticação",
+        "id": "100013",
+        "groups": [
+          "google_workspace"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-01-14T03:19:00-03:00",
+      "agent": {
+        "name": "lab-02"
+      },
+      "rule": {
+        "level": 12,
+        "description": "Alteração de grupo",
+        "id": "100012",
+        "groups": [
+          "windows_security"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-01-14T00:00:00-03:00",
+      "agent": {
+        "name": "lab-01"
+      },
+      "rule": {
+        "level": 8,
+        "description": "Revisão de permissões",
+        "id": "100014",
+        "groups": [
+          "google_workspace"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-01-13T23:59:00-03:00",
+      "agent": {
+        "name": "lab-01"
+      },
+      "rule": {
+        "level": 15,
+        "description": "Acesso administrativo incomum",
+        "id": "100011",
+        "groups": [
+          "google_workspace"
+        ]
+      }
+    }
+  ],
+  "casos": [
+    {
+      "pergunta": "Quantos alertas críticos tivemos hoje?",
+      "parametros": {
+        "operacao": "total",
+        "nivelMinimo": 15,
+        "periodo": "hoje"
+      }
+    },
+    {
+      "pergunta": "E ontem?",
+      "parametros": {
+        "operacao": "total",
+        "nivelMinimo": 15,
+        "periodo": "ontem"
+      }
+    },
+    {
+      "pergunta": "Quantos alertas do Google Workspace tivemos hoje?",
+      "parametros": {
+        "operacao": "total",
+        "periodo": "hoje",
+        "fonte": "workspace"
+      }
+    },
+    {
+      "pergunta": "Quais as três regras mais frequentes nas últimas 24h?",
+      "parametros": {
+        "operacao": "ranking",
+        "agrupar": "rule.description",
+        "quantidade": 3
+      }
+    },
+    {
+      "pergunta": "Quais os dois últimos alertas do lab-01 ontem?",
+      "parametros": {
+        "operacao": "lista",
+        "agente": "lab-01",
+        "periodo": "ontem",
+        "quantidade": 2
+      }
+    }
+  ]
+}

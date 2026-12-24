@@ -1,0 +1,70 @@
+{
+  "name": "SOC | Demonstração local de consultas com dados fictícios",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "81f42a0e-9661-5275-97a9-473d1c271828",
+      "name": "Iniciar teste"
+    },
+    {
+      "parameters": {
+        "jsCode": "const agora = '2025-01-15T15:00:00-03:00';\nconst eventos = [\n  {\n    \"timestamp\": \"2025-01-15T14:58:00-03:00\",\n    \"agent\": {\n      \"name\": \"lab-01\"\n    },\n    \"rule\": {\n      \"level\": 15,\n      \"description\": \"Acesso administrativo incomum\",\n      \"id\": \"100011\",\n      \"groups\": [\n        \"google_workspace\"\n      ]\n    }\n  },\n  {\n    \"timestamp\": \"2025-01-15T14:44:00-03:00\",\n    \"agent\": {\n      \"name\": \"lab-02\"\n    },\n    \"rule\": {\n      \"level\": 12,\n      \"description\": \"Alteração de grupo\",\n      \"id\": \"100012\",\n      \"groups\": [\n        \"windows_security\"\n      ]\n    }\n  },\n  {\n    \"timestamp\": \"2025-01-15T13:35:00-03:00\",\n    \"agent\": {\n      \"name\": \"lab-02\"\n    },\n    \"rule\": {\n      \"level\": 7,\n      \"description\": \"Falha de autenticação\",\n      \"id\": \"100013\",\n      \"groups\": [\n        \"google_workspace\"\n      ]\n    }\n  },\n  {\n    \"timestamp\": \"2025-01-15T11:01:00-03:00\",\n    \"agent\": {\n      \"name\": \"lab-01\"\n    },\n    \"rule\": {\n      \"level\": 12,\n      \"description\": \"Alteração de grupo\",\n      \"id\": \"100012\",\n      \"groups\": [\n        \"windows_security\"\n      ]\n    }\n  },\n  {\n    \"timestamp\": \"2025-01-15T00:00:00-03:00\",\n    \"agent\": {\n      \"name\": \"lab-01\"\n    },\n    \"rule\": {\n      \"level\": 15,\n      \"description\": \"Acesso administrativo incomum\",\n      \"id\": \"100011\",\n      \"groups\": [\n        \"google_workspace\"\n      ]\n    }\n  },\n  {\n    \"timestamp\": \"2025-01-14T23:59:00-03:00\",\n    \"agent\": {\n      \"name\": \"lab-02\"\n    },\n    \"rule\": {\n      \"level\": 15,\n      \"description\": \"Acesso administrativo incomum\",\n      \"id\": \"100011\",\n      \"groups\": [\n        \"google_workspace\"\n      ]\n    }\n  },\n  {\n    \"timestamp\": \"2025-01-14T16:52:00-03:00\",\n    \"agent\": {\n      \"name\": \"lab-01\"\n    },\n    \"rule\": {\n      \"level\": 7,\n      \"description\": \"Falha de autenticação\",\n      \"id\": \"100013\",\n      \"groups\": [\n        \"google_workspace\"\n      ]\n    }\n  },\n  {\n    \"timestamp\": \"2025-01-14T15:00:00-03:00\",\n    \"agent\": {\n      \"name\": \"lab-01\"\n    },\n    \"rule\": {\n      \"level\": 7,\n      \"description\": \"Falha de autenticação\",\n      \"id\": \"100013\",\n      \"groups\": [\n        \"google_workspace\"\n      ]\n    }\n  },\n  {\n    \"timestamp\": \"2025-01-14T03:19:00-03:00\",\n    \"agent\": {\n      \"name\": \"lab-02\"\n    },\n    \"rule\": {\n      \"level\": 12,\n      \"description\": \"Alteração de grupo\",\n      \"id\": \"100012\",\n      \"groups\": [\n        \"windows_security\"\n      ]\n    }\n  },\n  {\n    \"timestamp\": \"2025-01-14T00:00:00-03:00\",\n    \"agent\": {\n      \"name\": \"lab-01\"\n    },\n    \"rule\": {\n      \"level\": 8,\n      \"description\": \"Revisão de permissões\",\n      \"id\": \"100014\",\n      \"groups\": [\n        \"google_workspace\"\n      ]\n    }\n  },\n  {\n    \"timestamp\": \"2025-01-13T23:59:00-03:00\",\n    \"agent\": {\n      \"name\": \"lab-01\"\n    },\n    \"rule\": {\n      \"level\": 15,\n      \"description\": \"Acesso administrativo incomum\",\n      \"id\": \"100011\",\n      \"groups\": [\n        \"google_workspace\"\n      ]\n    }\n  }\n];\nconst casos = [\n  {\n    \"pergunta\": \"Quantos alertas críticos tivemos hoje?\",\n    \"parametros\": {\n      \"operacao\": \"total\",\n      \"nivelMinimo\": 15,\n      \"periodo\": \"hoje\"\n    }\n  },\n  {\n    \"pergunta\": \"E ontem?\",\n    \"parametros\": {\n      \"operacao\": \"total\",\n      \"nivelMinimo\": 15,\n      \"periodo\": \"ontem\"\n    }\n  },\n  {\n    \"pergunta\": \"Quantos alertas do Google Workspace tivemos hoje?\",\n    \"parametros\": {\n      \"operacao\": \"total\",\n      \"periodo\": \"hoje\",\n      \"fonte\": \"workspace\"\n    }\n  },\n  {\n    \"pergunta\": \"Quais as três regras mais frequentes nas últimas 24h?\",\n    \"parametros\": {\n      \"operacao\": \"ranking\",\n      \"agrupar\": \"rule.description\",\n      \"quantidade\": 3\n    }\n  },\n  {\n    \"pergunta\": \"Quais os dois últimos alertas do lab-01 ontem?\",\n    \"parametros\": {\n      \"operacao\": \"lista\",\n      \"agente\": \"lab-01\",\n      \"periodo\": \"ontem\",\n      \"quantidade\": 2\n    }\n  }\n];\nreturn casos.map(c=>({json:{...c,agora,eventos}}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "a7637160-2d7a-5fcb-897a-a2a08208cc19",
+      "name": "Dados fictícios"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Lógica da demonstração. O seletor de tarefa simula a saída estruturada do agente.\nconst campos = ['rule.description','agent.name','rule.level','rule.id'];\nconst retorno = ['timestamp','agent.name','rule.id','rule.description','rule.level'];\nconst janelas = {\n  hoje: ['now/d','now','hoje'],\n  ontem: ['now-1d/d','now/d','ontem'],\n  desde_ontem: ['now-1d/d','now','desde ontem'],\n  ultimas_24h: ['now-24h','now','nas últimas 24h']\n};\nfunction parametros(p) {\n  const op = p.operacao;\n  if (!['total','ranking','lista'].includes(op)) throw Error('Operação inválida');\n  const periodo = p.periodo ?? 'ultimas_24h';\n  if (!Object.hasOwn(janelas,periodo)) throw Error('Período inválido');\n  const [gte,lt,rotulo]=janelas[periodo];\n  const n=p.quantidade ?? 5;\n  if(!Number.isInteger(n) || n<1 || n>10) throw Error('Use um inteiro entre 1 e 10');\n  const campo=p.agrupar ?? 'rule.description';\n  if (!campos.includes(campo)) throw Error('Agrupamento inválido');\n  const filtros=[{range:{timestamp:{gte,lt,time_zone:'-03:00'}}}];\n  if(p.nivelMinimo!==undefined) {\n    if(!Number.isInteger(p.nivelMinimo) || p.nivelMinimo<0 || p.nivelMinimo>15) throw Error('Nível inválido');\n    filtros.push({range:{'rule.level':{gte:p.nivelMinimo}}});\n  }\n  if(p.agente!==undefined) {\n    if(typeof p.agente!=='string' || !/^[a-z0-9._-]{1,48}$/i.test(p.agente)) throw Error('Agente inválido');\n    filtros.push({term:{'agent.name':p.agente}});\n  }\n  if(p.fonte!==undefined) {\n    if(p.fonte!=='workspace') throw Error('Fonte inválida');\n    filtros.push({term:{'rule.groups':'google_workspace'}});\n  }\n  const body={size:0,track_total_hits:true,query:{bool:{filter:filtros}}};\n  if(op==='ranking') body.aggs={ranking:{terms:{field:campo,size:n}}};\n  if(op==='lista') Object.assign(body,{size:n,sort:[{timestamp:'desc'}],_source:[...retorno]});\n  return {ferramenta:op==='lista'?'listar_alertas':'consultar_alertas',rotulo,body};\n}\n// Implementa só o subconjunto de consultas usado pelas amostras. Relógio fixo em UTC-03.\nfunction simular(plano,eventos,agora) {\n  const {body,rotulo}=plano;\n  const now=Date.parse(agora);\n  if(!Number.isFinite(now)) throw Error('Relógio inválido');\n  const dia=86400000, fuso=3*3600000;\n  const meiaNoite=Math.floor((now-fuso)/dia)*dia+fuso;\n  const tempo={'now':now,'now/d':meiaNoite,'now-1d/d':meiaNoite-dia,'now-24h':now-dia};\n  const get=(o,k)=>k.split('.').reduce((v,s)=>v?.[s],o);\n  const rows=eventos.filter(ev=>body.query.bool.filter.every(f=>{\n    if(f.range?.timestamp) {\n      const {gte,lt}=f.range.timestamp, t=Date.parse(ev.timestamp);\n      return t>=tempo[gte] && t<tempo[lt];\n    }\n    if(f.range?.['rule.level']) return ev.rule.level>=f.range['rule.level'].gte;\n    const [key,value]=Object.entries(f.term)[0],v=get(ev,key);\n    return Array.isArray(v)?v.includes(value):v===value;\n  }));\n  const saida={periodo:rotulo,total:rows.length};\n  if(body.size) {\n    saida.itens=rows.sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp))\n      .slice(0,body.size).map(e=>Object.fromEntries(body._source.map(k=>[k,get(e,k)])));\n  }\n  if(body.aggs) {\n    const {field,size}=body.aggs.ranking.terms, contagem=new Map();\n    for(const e of rows) {\n      const k=get(e,field);\n      if(k!=null) contagem.set(k,(contagem.get(k)??0)+1);\n    }\n    saida.ranking=Array.from(contagem,([key,doc_count])=>({key,doc_count}))\n      .sort((a,b)=>b.doc_count-a.doc_count || String(a.key).localeCompare(String(b.key))).slice(0,size);\n  }\n  return saida;\n}\n\nreturn $input.all().map(({json:c})=>{\n  const plano=parametros(c.parametros);\n  return {json:{pergunta:c.pergunta,...plano,resultado:simular(plano,c.eventos,c.agora)}};\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "id": "4f2cdc9c-9cd4-55c5-9e2a-b21327f66468",
+      "name": "Consultar amostra"
+    }
+  ],
+  "connections": {
+    "Iniciar teste": {
+      "main": [
+        [
+          {
+            "node": "Dados fictícios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dados fictícios": {
+      "main": [
+        [
+          {
+            "node": "Consultar amostra",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
